@@ -1,142 +1,114 @@
-FRAME X
-Your verdict. Your frame.
+# FRAME X 🎬
 
-FRAME X is a movie discovery and community-review web application. Users
-can explore movies, view movie details and trailers, mark movies as
-watched, vote on community verdicts, and share comments.
+**Your Verdict. Your Frame.**
 
-The project uses TMDB for movie data and a React + Express + MySQL
-stack.
-Features
-- Movie discovery: Browse trending and popular movies.
-- Movie search: Search movies by title.
-- Movie details: View release information, ratings, overview,
-  cast/crew information, and available trailers.
-- Indian Trending: Explore Indian cinema with language filters for
-  Hindi, Tamil, Telugu, Malayalam, Kannada, Marathi, Bengali, and
-  Punjabi.
-- Community verdicts: Vote using five verdicts: Skip, Meh,
-  Timepass, Go for it, and Peak.
-- Community comments: Logged-in users can post comments;
-  movie-page comments and poll results are publicly viewable.
-- Watched collection: Save movies you have watched.
-- User accounts: Register and log in using JWT authentication.
-- Profile and review history: View personal watched movies and
-  submitted verdicts.
-Tech Stack
-Frontend
-- React
+FRAME X is a movie discovery and review platform where users can explore movies, share opinions, and see what the community thinks.
+
+## Features
+
+- Discover trending and popular movies.
+- Search for movies.
+- Explore Indian movies.
+- Watch movie trailers.
+- Create an account and log in.
+- Rate movies using community verdicts.
+- Write and view movie reviews.
+- Save movies to your watched collection.
+
+## Tech Stack
+
+**Frontend**
+- React.js
 - Vite
-- React Router
-- Axios
-- Lucide React
 - CSS
-Backend
+- Axios
+
+**Backend**
 - Node.js
 - Express.js
-- JWT authentication
+- JWT Authentication
+
+**Database**
 - MySQL
+
+**Movie Data**
 - TMDB API
-Project Structure
-frame-x-project/
+
+## Project Structure
+
+```text
+FRAME-X/
 ├── Backend/
-│   ├── .env
-│   ├── package.json
-│   └── src/
-│       ├── index.js
-│       ├── db.js
-│       ├── auth.js
-│       ├── middleware.js
-│       ├── movies.js
-│       └── user.js
+│   ├── src/
+│   └── package.json
 ├── Frontend/
-│   ├── package.json
-│   └── src/
-│       ├── App.jsx
-│       ├── main.jsx
-│       ├── api.js
-│       └── styles.css
-└── database/
-    └── schema.sql
-Requirements
-Install the following before running the project:
-- Node.js and npm
-- MySQL Server
-- A TMDB API Read Access Token
-Setup
-1. Clone the repository
-git clone <YOUR_GITHUB_REPOSITORY_URL>
-cd frame-x-project
-2. Set up the database
-1. Start MySQL Server.
-2. Open MySQL Workbench or the MySQL command-line client.
-3. Run the SQL statements in database/schema.sql.
-4. Confirm that the database and tables were created.
-If your schema file does not create the database itself, create the
-database first and then select it before running the schema.
-3. Configure the backend
-Create or update Backend/.env with your local configuration. Use the
-variable names expected by Backend/src/db.js, Backend/src/auth.js,
-and Backend/src/movies.js.
+│   ├── src/
+│   └── package.json
+└── README.md
+```
 
-Example template:
-PORT=5000
-TMDB_READ_ACCESS_TOKEN=your_tmdb_read_access_token
-JWT_SECRET=replace_with_a_long_random_secret
+## Run Locally
 
-DB_HOST=localhost
-DB_USER=root
-DB_PASSWORD=your_mysql_password
-DB_NAME=your_database_name
-DB_PORT=3306
-Important: The database variable names above are a template. If your
-db.js uses different names, keep the names from your code. Never
-commit .env or real credentials to GitHub.
-4. Install and run the backend
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/AyushKurzadkar7/frame-x.git
+cd frame-x
+```
+
+### 2. Start the backend
+
+```bash
 cd Backend
 npm install
 npm run dev
-The backend is expected to run at:
-http://localhost:5000
-5. Configure and run the frontend
-Open a second terminal:
+```
+
+### 3. Start the frontend
+
+Open another terminal:
+
+```bash
 cd Frontend
 npm install
 npm run dev
-The Vite development server will print the local frontend URL, usually:
-http://localhost:5173
-Make sure Frontend/src/api.js points to the backend API URL:
-http://localhost:5000/api
-Environment Variables
-Keep all secrets in environment variables. Do not publish:
-- TMDB Read Access Token
-- JWT secret
-- MySQL password
-- Production database connection credentials
-For deployment, configure these values in the hosting provider's
-environment-variable settings and update the frontend API base URL to
-the deployed backend.
-Movie Data
-Movie information, posters, backdrops, ratings, and video metadata are
-retrieved from The Movie Database (TMDB).
+```
 
-This project is not affiliated with or endorsed by TMDB. Ensure the
-required TMDB attribution and branding guidelines are followed.
-Community Behaviour
-- Visitors can browse movie pages, poll results, and public comments.
-- Users must be logged in to submit a verdict and comment.
-- A user's movie verdict is associated with that user and movie.
-- The personal Reviews page shows the signed-in user's own review
-  history.
-Before Production Deployment
-Before making the application public:
-- Use a hosted MySQL database and verify the schema.
-- Set a strong, unique JWT secret.
-- Store all credentials in the hosting provider's secret/environment
-  settings.
-- Configure backend CORS to allow only the deployed frontend origin.
-- Set the frontend API base URL to the deployed backend.
-- Verify authentication, movie search, trailer playback, watched
-  collection, voting, and comments on the deployed site.
-- Confirm that database backups and appropriate access controls are in
-  place.
+## Environment Variables
+
+Configure the required environment variables in your backend `.env` file:
+
+```env
+PORT=5000
+DB_HOST=your_database_host
+DB_PORT=3306
+DB_USER=your_database_user
+DB_PASSWORD=your_database_password
+DB_NAME=your_database_name
+JWT_SECRET=your_jwt_secret
+TMDB_READ_ACCESS_TOKEN=your_tmdb_token
+CLIENT_ORIGIN=http://localhost:5173
+```
+
+Never upload your `.env` file or expose your API credentials.
+
+## Deployment
+
+- Frontend: Vercel
+- Backend: Render
+- Database: Railway MySQL
+
+## Developer
+
+**Ayush Kurzadkar**
+
+- GitHub: [AyushKurzadkar7](https://github.com/AyushKurzadkar7)
+- LinkedIn: [Ayush Kurzadkar](https://www.linkedin.com/in/ayushkurzadkar72)
+
+## Acknowledgement
+
+Movie information and images are provided by [The Movie Database (TMDB)](https://www.themoviedb.org/).
+
+---
+
+**FRAME X — Discover. Watch. Review.**
